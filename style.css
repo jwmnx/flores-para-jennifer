@@ -1,0 +1,1367 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050101;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff;
+}
+
+button {
+  font: inherit;
+}
+
+.experience,
+.universe {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.universe {
+  background:
+    radial-gradient(ellipse at 24% 66%, rgba(130, 63, 29, .24), transparent 52%),
+    radial-gradient(ellipse at 80% 23%, rgba(71, 57, 110, .3), transparent 48%),
+    radial-gradient(ellipse at 50% 46%, rgba(99, 28, 26, .2), transparent 60%),
+    linear-gradient(145deg, #100b16, #08060e 52%, #14090b);
+}
+
+.background-glow,
+.nebula,
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background-glow {
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse at 15% 80%, rgba(247, 192, 94, .055), transparent 48%),
+    radial-gradient(ellipse at 75% 15%, rgba(139, 152, 229, .07), transparent 45%);
+}
+
+.nebula {
+  z-index: 1;
+  opacity: .4;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  animation:
+    nebulaMove
+    18s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+.nebula-a {
+  background:
+    radial-gradient(
+      ellipse at 35% 45%,
+      rgba(234, 151, 72, .2),
+      transparent 46%
+    );
+}
+
+.nebula-b {
+  background:
+    radial-gradient(
+      ellipse at 70% 55%,
+      rgba(127, 114, 205, .2),
+      transparent 42%
+    );
+
+  animation-delay:
+    -9s;
+}
+
+@keyframes nebulaMove {
+  from {
+    transform:
+      translate3d(
+        -2%,
+        -1%,
+        0
+      )
+      scale(1);
+  }
+
+  to {
+    transform:
+      translate3d(
+        2%,
+        1.5%,
+        0
+      )
+      scale(1.08);
+  }
+}
+
+.three-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.three-stage.dragging {
+  cursor: grabbing;
+}
+
+.three-stage > div {
+  touch-action: none;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vignette {
+  z-index: 40;
+
+  box-shadow:
+    inset
+    0 0 160px
+    25px
+    rgba(0, 0, 0, .52);
+}
+
+.sprite-inner {
+  transform-origin: center;
+}
+
+/* =========================================================
+   RAMOS
+========================================================= */
+
+.bouquet-photo-sprite {
+  --bouquet-size: 330px;
+
+  position: relative;
+  width:
+    var(--bouquet-size);
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center;
+
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .35));
+}
+
+.bouquet-distant {
+  filter: none;
+  opacity: .78;
+}
+
+.bouquet-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+
+}
+
+/* =========================================================
+   MARIPOSAS
+========================================================= */
+
+.butterfly-css {
+  --bf-size: 160px;
+  --wing-main: #ffad36;
+  --wing-mid: #d96020;
+  --wing-accent: #ffe6a3;
+  --wing-secondary: #ffe4b3;
+  --wing-dark: #251b19;
+  --wing-spot: #fff5de;
+  --flap-speed: .86s;
+  --flap-delay: 0s;
+  position: relative;
+  width: var(--bf-size);
+  height: calc(var(--bf-size) * .72);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  perspective: 850px;
+  /* Filters on this parent would flatten the wing hinges. */
+  will-change: transform;
+}
+
+.butterfly-profile {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+
+.face-left .butterfly-profile { transform: scaleX(-1); }
+
+/* Each SVG has a shared anatomical hinge at (110, 132). */
+.bf-wing-set {
+  position: absolute;
+  left: 12%;
+  top: 0;
+  width: 78%;
+  height: 92%;
+  transform-origin: 61.111% 82.5%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+.bf-wing-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .24));
+}
+
+.bf-wing-near {
+  animation: wingBeatNear var(--flap-speed) ease-in-out var(--flap-delay) infinite;
+}
+
+.bf-wing-far {
+  animation: wingBeatFar var(--flap-speed) ease-in-out var(--flap-delay) infinite;
+}
+
+.bf-wing-far .bf-wing-art {
+  filter: brightness(.78) saturate(.9) drop-shadow(0 2px 2px rgba(0, 0, 0, .18));
+}
+
+/* Close toward the body without turning the wings inside out. */
+@keyframes wingBeatNear {
+  0%, 100% { transform: translateZ(3px) rotateX(10deg) rotateZ(-2deg); }
+  44% { transform: translateZ(3px) rotateX(64deg) rotateZ(2deg); }
+  60% { transform: translateZ(3px) rotateX(58deg) rotateZ(1deg); }
+}
+
+@keyframes wingBeatFar {
+  0%, 100% { transform: translateZ(-3px) rotateX(-24deg) rotateZ(-10deg) scale(.94); }
+  44% { transform: translateZ(-3px) rotateX(-66deg) rotateZ(-6deg) scale(.94); }
+  60% { transform: translateZ(-3px) rotateX(-58deg) rotateZ(-7deg) scale(.94); }
+}
+
+/* Slender body, curved antennae and small legs. */
+.bf-abdomen, .bf-thorax, .bf-head {
+  position: absolute;
+  top: 76%;
+  transform: translate3d(0, -50%, 5px);
+}
+
+.bf-abdomen {
+  left: 34%;
+  width: 27%;
+  height: 4.7%;
+  border-radius: 90% 35% 40% 85% / 60% 50% 50% 40%;
+  background:
+    repeating-linear-gradient(96deg, transparent 0 13%, rgba(223, 211, 172, .16) 14% 16%, transparent 17% 24%),
+    linear-gradient(180deg, #766d52, #302e28 42%, #111615 85%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  rotate: -4deg;
+}
+
+.bf-thorax {
+  left: 56.5%;
+  width: 9%;
+  height: 7.2%;
+  border-radius: 48%;
+  background: radial-gradient(ellipse at 38% 25%, #a0a28c, #515b51 24%, #202e2b 60%, #101b1b);
+  box-shadow: inset 0 1px 1px rgba(247, 235, 190, .25);
+}
+
+.bf-thorax::before, .bf-thorax::after {
+  content: "";
+  position: absolute;
+  left: 40%;
+  top: 65%;
+  width: 140%;
+  height: 100%;
+  border-left: 1px solid #7c8064;
+  border-bottom: 1px solid #7c8064;
+  border-radius: 0 0 0 60%;
+  transform: rotate(18deg);
+  transform-origin: top left;
+}
+
+.bf-thorax::after {
+  left: 65%;
+  transform: rotate(-12deg) scale(.78);
+}
+
+.bf-head {
+  left: 64%;
+  top: 75.3%;
+  width: 5.7%;
+  height: 6.4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 30%, #919d8d, #293b36 38%, #0e1d1c 78%);
+}
+
+.bf-head::before {
+  content: "";
+  position: absolute;
+  right: 17%;
+  top: 22%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e0f3d4;
+}
+
+.bf-antenna {
+  position: absolute;
+  left: 67%;
+  top: 75%;
+  width: 14%;
+  height: 8%;
+  border-top: 1px solid #a6b69b;
+  border-radius: 50% 65% 0 0;
+  transform-origin: left top;
+}
+
+.bf-antenna::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 4%;
+  width: 2.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #d0d9b6;
+}
+
+.antenna-a { transform: translateZ(6px) rotate(-27deg); }
+.antenna-b { transform: translateZ(6px) rotate(-7deg) scale(.87); }
+
+/* Color families share the original engraved wing artwork. */
+.species-monarch {
+  --wing-main: #ffad36;
+  --wing-mid: #cf5f24;
+  --wing-accent: #ffe5a1;
+  --wing-secondary: #ffdc82;
+  --wing-dark: #291b17;
+  --wing-spot: #fff1d2;
+}
+
+.species-morpho {
+  --wing-main: #35c4df;
+  --wing-mid: #2465b3;
+  --wing-accent: #bcfff0;
+  --wing-secondary: #68eedb;
+  --wing-dark: #102b39;
+  --wing-spot: #e2fcf0;
+}
+
+.species-swallowtail {
+  --wing-main: #f8d767;
+  --wing-mid: #cf9436;
+  --wing-accent: #fff0b6;
+  --wing-secondary: #6dd8d3;
+  --wing-dark: #302b1e;
+  --wing-spot: #fff9dc;
+}
+
+.species-rose {
+  --wing-main: #ed91b0;
+  --wing-mid: #ae466d;
+  --wing-accent: #ffe1db;
+  --wing-secondary: #efba87;
+  --wing-dark: #3e2030;
+  --wing-spot: #fff0e6;
+}
+
+.species-emerald {
+  --wing-main: #59c8a0;
+  --wing-mid: #277c80;
+  --wing-accent: #d0ffdd;
+  --wing-secondary: #92e9c0;
+  --wing-dark: #14362f;
+  --wing-spot: #f0ffe5;
+}
+
+.species-violet {
+  --wing-main: #aa98e2;
+  --wing-mid: #67589d;
+  --wing-accent: #e9deff;
+  --wing-secondary: #e7abcc;
+  --wing-dark: #302943;
+  --wing-spot: #fff0f8;
+}
+
+/* =========================================================
+   MARIPOSA MENSAJERA
+========================================================= */
+
+.messenger-butterfly .bf-wing-near .bf-wing-art {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)) drop-shadow(0 0 6px rgba(89, 217, 223, .18));
+}
+
+.envelope-thread {
+  position: absolute;
+  left: 5%;
+  top: 75%;
+  width: 31%;
+  height: 1px;
+  transform-origin: right center;
+  transform: rotate(-2deg);
+  background: linear-gradient(90deg, #d8bd76, rgba(254, 233, 179, .8));
+  box-shadow: 0 0 4px rgba(255, 210, 114, .22);
+}
+
+.envelope-wrap {
+  position: absolute;
+  left: -77%;
+  top: 46%;
+  width: 88%;
+  height: 60%;
+  transform-origin: 96% 50%;
+  animation: envelopeTow 4.8s ease-in-out infinite;
+}
+
+.envelope-halo {
+  position: absolute;
+  inset: -18% -12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(253, 201, 92, .23), rgba(221, 169, 63, .08) 43%, transparent 71%);
+  filter: blur(7px);
+  animation: envelopeHalo 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.messenger-envelope {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid #d6ad65;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(255, 255, 255, .55), transparent 70%),
+    linear-gradient(145deg, #fff5df, #ead0a0);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 250, 225, .36),
+    inset 0 -2px 8px rgba(139, 85, 23, .1),
+    0 5px 12px rgba(0, 0, 0, .32),
+    0 0 16px rgba(252, 203, 95, .16);
+  transform: rotate(-7deg);
+}
+
+.messenger-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  border: 1px solid rgba(165, 117, 47, .2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* A brief glint crosses the paper without softening the ink. */
+.messenger-envelope::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -45%;
+  width: 38%;
+  height: 190%;
+  z-index: 4;
+  background: linear-gradient(90deg, transparent, rgba(255, 253, 234, .08) 24%, rgba(255, 253, 234, .42) 50%, rgba(255, 253, 234, .08) 76%, transparent);
+  transform: translateX(-180%) rotate(24deg);
+  opacity: 0;
+  animation: envelopeShimmer 7.5s cubic-bezier(.77, 0, .175, 1) infinite;
+  pointer-events: none;
+}
+
+.envelope-folds {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(33deg, transparent 49.4%, rgba(145, 98, 35, .22) 49.8%, rgba(255, 253, 233, .7) 50.4%, transparent 51%) bottom left / 50% 76% no-repeat,
+    linear-gradient(-33deg, transparent 49.4%, rgba(145, 98, 35, .22) 49.8%, rgba(255, 253, 233, .7) 50.4%, transparent 51%) bottom right / 50% 76% no-repeat;
+  pointer-events: none;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  filter: drop-shadow(0 2px 1px rgba(122, 78, 27, .22));
+  pointer-events: none;
+}
+
+.envelope-flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff8e9, #f1dcaf);
+  clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 3;
+  left: 18%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(154, 97, 23, .5);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe3a0, #dda640 68%, #bb7828);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 167, .4), 0 2px 3px rgba(104, 64, 18, .24);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.envelope-seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope-address {
+  position: absolute;
+  top: 50%;
+  left: 32%;
+  right: 8%;
+  z-index: 2;
+  color: #78512f;
+  text-align: center;
+  font-family: "Segoe Print", "Bradley Hand", "Brush Script MT", cursive;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .65);
+}
+
+.envelope-address span {
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: .07em;
+}
+
+.envelope-address strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 26px;
+  font-weight: 600;
+  font-style: italic;
+  color: #613e29;
+  letter-spacing: .015em;
+}
+
+/* The profile mirrors the whole delivery; keep the dedication readable. */
+.face-left .envelope-address { transform: translateY(-50%) scaleX(-1); }
+
+.envelope-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-sparkles span {
+  position: absolute;
+  width: 10px;
+  aspect-ratio: 1;
+  color: #ffe8a5;
+  background: currentColor;
+  clip-path: polygon(50% 0, 58% 41%, 100% 50%, 58% 59%, 50% 100%, 42% 59%, 0 50%, 42% 41%);
+  animation: envelopeSparkle 4.8s ease-in-out infinite;
+}
+
+.envelope-sparkles span:nth-child(1) {
+  left: 18%;
+  top: 1%;
+  animation-delay: -.8s;
+}
+
+.envelope-sparkles span:nth-child(2) {
+  right: 6%;
+  top: 24%;
+  width: 10px;
+  animation-delay: -2.4s;
+}
+
+.envelope-sparkles span:nth-child(3) {
+  left: 33%;
+  bottom: -5%;
+  width: 8px;
+  animation-delay: -3.7s;
+}
+
+@keyframes envelopeTow {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(3px); }
+}
+
+@keyframes envelopeHalo {
+  0%, 100% { opacity: .55; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes envelopeShimmer {
+  0%, 32% { opacity: 0; transform: translateX(-180%) rotate(24deg); }
+  40% { opacity: .8; }
+  62% { opacity: .6; transform: translateX(380%) rotate(24deg); }
+  68%, 100% { opacity: 0; transform: translateX(380%) rotate(24deg); }
+}
+
+@keyframes envelopeSparkle {
+  0%, 100% { opacity: .2; transform: scale(.65) rotate(-10deg); }
+  48% { opacity: .95; transform: scale(1) rotate(10deg); }
+}
+
+/* =========================================================
+   PALABRAS Y ESTRELLAS
+========================================================= */
+
+.word-sprite {
+  pointer-events:
+    none;
+
+  white-space:
+    nowrap;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  opacity: .86;
+
+  font-size:
+    var(--word-size,18px);
+
+  letter-spacing:
+    .02em;
+
+  text-shadow: 0 0 12px rgba(255, 218, 153, .22), 0 2px 5px #08050c;
+}
+
+.word-content { display: block; }
+
+.tiny-icon {
+  margin-right:
+    .3em;
+
+  font-size:
+    .72em;
+}
+
+.word-white {
+  color:
+    #fff7ee;
+}
+
+.word-sage {
+  color:
+    #c1d6cc;
+}
+
+.word-rose {
+  color:
+    #e9c0b8;
+}
+
+.word-gold {
+  color:
+    #f4d38f;
+}
+
+
+/* =========================================================
+   PORTAL
+========================================================= */
+
+.portal-launcher {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 70;
+
+  width: 112px;
+  height: 112px;
+
+  padding: 0;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  cursor:
+    pointer;
+
+  transition:
+    transform
+    .25s
+    ease;
+}
+
+.portal-launcher:hover {
+  transform:
+    scale(1.06);
+}
+
+.portal-launcher:active {
+  transform:
+    scale(.97);
+}
+
+.portal3d {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius:
+    50%;
+
+  filter:
+    drop-shadow(
+      0 0 24px
+      rgba(255,70,24,.45)
+    );
+
+  animation:
+    portalFloat
+    3s
+    ease-in-out
+    infinite;
+}
+
+.portal-glow,
+.portal-ring,
+.portal-core {
+  position:
+    absolute;
+
+  border-radius:
+    50%;
+}
+
+.portal-glow {
+  inset:
+    -17%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,72,30,.31),
+      transparent 62%
+    );
+
+  filter:
+    blur(12px);
+
+  animation:
+    portalGlow
+    2.3s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+.ring-1 {
+  inset: 0;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      #ff351d,
+      #ff9b27 22%,
+      #ff321c 48%,
+      #8f1007 67%,
+      #ffad32 85%,
+      #ff351d
+    );
+
+  box-shadow:
+    0 0 12px
+    rgba(255,75,25,.94),
+    0 0 34px
+    rgba(255,55,18,.45);
+
+  animation:
+    ringSpin
+    7s
+    linear
+    infinite;
+}
+
+.ring-1::after {
+  content: "";
+
+  position: absolute;
+
+  inset:
+    12%;
+
+  border-radius:
+    50%;
+
+  background:
+    #070101;
+}
+
+.ring-2 {
+  inset:
+    -8%;
+
+  border:
+    2px solid
+    rgba(255,90,35,.7);
+
+  border-left-color:
+    transparent;
+
+  border-bottom-color:
+    rgba(255,153,46,.25);
+
+  animation:
+    ringSpinReverse
+    4.8s
+    linear
+    infinite;
+}
+
+.ring-3 {
+  inset:
+    -16%;
+
+  border:
+    1px solid
+    rgba(255,105,48,.34);
+
+  border-right-color:
+    transparent;
+
+  animation:
+    ringSpin
+    10s
+    linear
+    infinite;
+}
+
+.portal-core {
+  inset:
+    18%;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  overflow:
+    hidden;
+
+  background:
+    radial-gradient(
+      circle at 48% 42%,
+      rgba(44,10,8,.45),
+      #050000 58%,
+      #000 100%
+    );
+
+  box-shadow:
+    inset
+    0 0 18px
+    #000,
+    inset
+    0 0 38px
+    rgba(255,40,10,.12),
+    0 0 8px
+    rgba(255,75,30,.5);
+}
+
+.portal-core::before {
+  content: "";
+
+  position:
+    absolute;
+
+  inset:
+    -40%;
+
+  background:
+    conic-gradient(
+      transparent,
+      rgba(255,80,25,.2),
+      transparent 28%
+    );
+
+  animation:
+    ringSpin
+    5s
+    linear
+    infinite;
+}
+
+.letter-icon {
+  position: relative;
+
+  z-index: 2;
+
+  font-size:
+    31px;
+
+  color:
+    #fff;
+
+  line-height:
+    1;
+
+  text-shadow:
+    0 0 8px
+    rgba(255,255,255,.42),
+    0 0 18px
+    rgba(255,170,60,.3);
+}
+
+@keyframes portalFloat {
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-4px);
+  }
+}
+
+@keyframes portalGlow {
+  from {
+    opacity:
+      .48;
+
+    transform:
+      scale(.92);
+  }
+
+  to {
+    opacity:
+      1;
+
+    transform:
+      scale(1.12);
+  }
+}
+
+@keyframes ringSpin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  to {
+    transform:
+      rotate(-360deg);
+  }
+}
+
+/* =========================================================
+   CARTA
+========================================================= */
+
+.final-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding:
+    clamp(16px, 3vw, 28px);
+
+  opacity:
+    0;
+
+  visibility:
+    hidden;
+
+  pointer-events:
+    none;
+
+  background:
+    rgba(3,0,0,.61);
+
+  backdrop-filter:
+    blur(14px)
+    brightness(.38)
+    saturate(.82);
+
+  transition:
+    opacity
+    .55s
+    ease,
+    visibility
+    .55s
+    ease;
+}
+
+.final-overlay.show {
+  opacity:
+    1;
+
+  visibility:
+    visible;
+
+  pointer-events:
+    auto;
+}
+
+.final-card {
+  position: relative;
+
+  /* Center short letters; keep the beginning reachable when scrolling. */
+  flex-shrink: 0;
+  margin: auto;
+
+  width:
+    min(
+      650px,
+      100%
+    );
+
+  padding:
+    clamp(
+      38px,
+      6vw,
+      70px
+    )
+    clamp(
+      28px,
+      6vw,
+      64px
+    );
+
+  overflow:
+    hidden;
+
+  text-align:
+    center;
+
+  border:
+    1px solid
+    rgba(255,74,53,.82);
+
+  border-radius:
+    16px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(126,25,18,.18),
+      transparent 44%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(45,7,6,.97),
+      rgba(12,2,2,.97)
+    );
+
+  box-shadow:
+    0 0 0 1px
+    rgba(255,90,47,.12),
+    0 0 22px
+    rgba(255,49,29,.3),
+    0 0 70px
+    rgba(75,5,2,.72);
+
+  transform:
+    translateY(25px)
+    scale(.94);
+
+  opacity:
+    0;
+
+  transition:
+    transform
+    .75s
+    cubic-bezier(
+      .18,
+      .8,
+      .22,
+      1.12
+    ),
+    opacity
+    .55s
+    ease;
+}
+
+.final-overlay.show
+.final-card {
+  transform:
+    translateY(0)
+    scale(1);
+
+  opacity:
+    1;
+}
+
+.card-shine {
+  position:
+    absolute;
+
+  inset:
+    -50%;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(255,116,72,.09) 50%,
+      transparent 60%
+    );
+
+  transform:
+    translateX(-38%);
+
+  animation:
+    cardShine
+    7s
+    ease-in-out
+    infinite;
+
+  pointer-events:
+    none;
+}
+
+@keyframes cardShine {
+  0%,
+  55% {
+    transform:
+      translateX(-38%);
+  }
+
+  75%,
+  100% {
+    transform:
+      translateX(38%);
+  }
+}
+
+.card-stars {
+  margin-bottom:
+    8px;
+
+  color:
+    #ffb05f;
+
+  letter-spacing:
+    .55em;
+}
+
+.final-card h1 {
+  margin-bottom:
+    26px;
+
+  color:
+    #ffc65d;
+
+  font-family:
+    "Brush Script MT",
+    "Segoe Script",
+    cursive;
+
+  font-size:
+    clamp(
+      34px,
+      5vw,
+      54px
+    );
+
+  font-weight:
+    500;
+
+  text-shadow:
+    0 0 14px
+    rgba(255,167,62,.25);
+}
+
+.final-card p {
+  margin:
+    0 auto 22px;
+
+  max-width:
+    520px;
+
+  color:
+    #f8f3f1;
+
+  font-size:
+    clamp(
+      15px,
+      2vw,
+      20px
+    );
+
+  font-style:
+    italic;
+
+  line-height:
+    1.55;
+}
+
+.final-overlay.is-reading .message-word {
+  animation: messageLineReveal .45s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: var(--line-delay, 0s);
+}
+
+.final-overlay:not(.show) .message-word {
+  animation-play-state: paused;
+}
+
+@keyframes messageLineReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.final-card button {
+  padding:
+    10px 28px;
+
+  border:
+    1px solid
+    #ff4835;
+
+  border-radius:
+    999px;
+
+  color:
+    #ffb0a3;
+
+  background:
+    rgba(60,3,2,.52);
+
+  cursor:
+    pointer;
+
+  transition:
+    .2s ease;
+}
+
+.final-card button:hover {
+  transform:
+    scale(1.06);
+
+  color:
+    #fff;
+
+  background:
+    rgba(121,14,9,.6);
+}
+
+@media
+(max-width: 700px) {
+
+  .portal-launcher {
+    right:
+      14px;
+
+    bottom:
+      14px;
+
+    width:
+      90px;
+
+    height:
+      90px;
+  }
+
+  .letter-icon {
+    font-size:
+      25px;
+  }
+
+  .final-card {
+    padding:
+      42px
+      24px
+      34px;
+  }
+
+
+}
+/* Keep the dedication luminous when the reader requests less movement. */
+@media (prefers-reduced-motion: reduce) {
+  .final-overlay.is-reading .message-word {
+    animation: none;
+  }
+
+  .nebula,
+  .bouquet-photo,
+  .bf-wing-set,
+  .envelope-wrap,
+  .envelope-sparkles span,
+  .portal3d,
+  .portal-glow,
+  .portal-ring,
+  .portal-core::before,
+  .card-shine {
+    animation: none;
+  }
+
+  .bf-wing-near { transform: translateZ(3px) rotateX(10deg) rotateZ(-2deg); }
+  .bf-wing-far { transform: translateZ(-3px) rotateX(-24deg) rotateZ(-10deg) scale(.94); }
+
+  .messenger-envelope::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .envelope-halo {
+    transform: none;
+    opacity: .65;
+    animation: none;
+  }
+
+  .envelope-sparkles span { opacity: .65; }
+
+  .final-card, .final-overlay.show .final-card {
+    transform: none;
+    transition: opacity .2s ease;
+  }
+}

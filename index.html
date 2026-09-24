@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030104">
+
+    <title>Para Jennifer 🌻</title>
+    <meta name="description" content="Esta vez las flores sí traen nota.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+
+    <!-- Vista previa del link en WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Para Jennifer 🌻">
+    <meta property="og:description" content="Esta vez las flores sí traen nota.">
+    <meta property="og:url" content="https://jwmnx.github.io/flores-para-jennifer/">
+    <meta property="og:image" content="https://jwmnx.github.io/flores-para-jennifer/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- style.css aporta la carta y el botón portal; galaxia.css la escena nueva -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="galaxia.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<main class="galaxy-experience">
+
+    <div class="galaxy-stage" id="stage" aria-label="Galaxia 3D con un girasol de partículas"></div>
+
+    <!-- INTRO -->
+    <section class="intro" id="intro">
+        <div class="intro-card">
+            <p class="intro-kicker">Un pequeño universo para</p>
+            <h1 class="intro-name">Jennifer</h1>
+            <button class="intro-start" id="startButton" type="button">
+                Toca para comenzar <span aria-hidden="true">✦</span>
+            </button>
+            <p class="intro-note">Mejor con sonido 🎧</p>
+        </div>
+    </section>
+
+    <!-- CONTROLES -->
+    <button class="hud-button hud-left" id="fullscreenToggle" type="button" aria-label="Pantalla completa">⛶</button>
+    <button class="hud-button hud-right is-hidden" id="musicToggle" type="button" aria-label="Pausar música">♪</button>
+
+    <p class="hint" id="hint">Arrastra para girar · Toca las fotos y el centro del girasol</p>
+
+    <!-- BOTÓN DE CARTA -->
+    <button class="portal-launcher is-hidden" id="openMessagePortal" type="button" aria-label="Abrir carta">
+        <span class="portal3d">
+            <span class="portal-glow"></span>
+            <span class="portal-ring ring-1"></span>
+            <span class="portal-ring ring-2"></span>
+            <span class="portal-ring ring-3"></span>
+            <span class="portal-core">
+                <span class="letter-icon">✉</span>
+            </span>
+        </span>
+    </button>
+
+    <!-- FOTO AMPLIADA -->
+    <section class="lightbox" id="lightbox" aria-hidden="true">
+        <figure class="lightbox-card">
+            <img id="lightboxImage" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+    </section>
+
+    <!-- MENSAJE -->
+    <section class="final-overlay" id="finalOverlay" aria-hidden="true">
+        <div class="final-card" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+            <div class="card-shine"></div>
+            <div class="card-stars" aria-hidden="true">✦ ✧ ✦</div>
+
+            <h1 id="finalTitle">Para Jennifer...</h1>
+
+            <p>
+                No voy a confirmar ni negar nada
+                sobre ciertas flores amarillas…
+                dicen que un buen anónimo
+                nunca revela sus secretos. 🤫
+            </p>
+
+            <p>
+                Pero esta vez quise que las flores sí trajeran nota.
+                Y ya que estaba, te traje una galaxia entera,
+                con un girasol que siempre gira buscando la luz…
+                un poco como yo, que siempre encuentro
+                una excusa para escribirte.
+            </p>
+
+            <p>
+                Y como el gym sigue esperando tu «sí»,
+                quizá la mejor motivación no sea entrenar.
+                Tal vez un café sin prisa,
+                con esa vista del VRAEM
+                que tiene la costumbre de robar corazones…
+                Cuentan que a alguien le pasó
+                justo el día en que llegaste a trabajar,
+                pero ese ya es otro misterio. ☕
+            </p>
+
+            <p>¡Feliz Día de las Flores Amarillas, Kelly! 🌻✨</p>
+
+            <p class="card-signature">— El anónimo amarillo 🌻</p>
+
+            <button id="closeMessage" type="button">Cerrar</button>
+        </div>
+    </section>
+
+    <!-- Pon aquí tu canción como musica.mp3; si no existe, el botón se oculta solo -->
+    <audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+</main>
+
+<script type="module" src="galaxia.js"></script>
+
+</body>
+</html>
